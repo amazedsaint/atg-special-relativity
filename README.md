@@ -1,4 +1,4 @@
-# Three relays and special relativity
+# Derivation
 
 As Bob passes Alice, she sends a message to a relay. The relay has to deliver it to Bob ten seconds later. In Alice’s frame, Bob travels at a constant speed and covers six light-seconds in that time.
 
