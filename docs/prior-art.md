@@ -2,7 +2,7 @@
 
 Literature check on 17 December 2026. This is a scoped comparison of public sources. It cannot establish universal priority.
 
-## The claim worth testing
+## Our claim
 
 Given two fixed interior sampling times, observe the largest semiperimeter of three mutually simultaneous relay sites feasible between the same endpoints in flat three-dimensional space with isotropic signal reach.
 
