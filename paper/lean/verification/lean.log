@@ -1,0 +1,37 @@
+Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+lake build RelayGR  [exit 0]
+lake env lean Audit.lean  [exit 0]
+'ATGGR.Blind.symmetries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.Blind.sectional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.Blind.invisible_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.Blind.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.Blind.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.Blind.four_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.Blind.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.F_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.p_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.q_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.clock_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.scale_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.slope_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.scale_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.strict_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.FLRW.switch_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.Limit.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.Limit.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.Limit.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.Limit.einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGGR.Planes.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_NUM_THREADS=1 lake env leanchecker -v RelayGR  [exit 0]
+replaying RelayGR
+replaying RelayGR.Blind
+replaying RelayGR.FLRW
+replaying RelayGR.Limit
+replaying RelayGR.Planes
+PASS: 26 audited theorems, 5 project modules including the root.

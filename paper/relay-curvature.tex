@@ -1,0 +1,428 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,top=1.06in,bottom=1.04in,left=1.05in,right=1.05in,headheight=14pt]{geometry}
+\usepackage{microtype,fancyhdr,tikz,xcolor}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173D57}
+\definecolor{teal}{HTML}{006B66}
+\definecolor{rust}{HTML}{A14123}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=ink,
+ pdftitle={Recovering spacetime curvature from relay triangles in five observer frames},
+ pdfauthor={Anoop Madhusudanan},pdfsubject={Local inverse geometry in Lorentzian signature}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Relay triangles and spacetime curvature}
+\fancyhead[R]{\small A. Madhusudanan}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.8em}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\order}{\mathcal O}
+\newcommand{\repo}{https://github.com/amazedsaint/atg-special-relativity}
+\newcommand{\divider}{\par\smallskip\noindent{\color{ink}\rule{\linewidth}{.45pt}}\par\smallskip}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape Preprint\hfill 17 December 2026}\par
+\vspace{13pt}
+{\LARGE\bfseries Recovering spacetime curvature from relay\\[4pt] triangles in five observer frames\par}
+\vspace{12pt}
+{\large Anoop Madhusudanan\par}
+\end{center}
+\begin{abstract}
+We study an inverse problem for observers who measure spatial distances inside small causal diamonds. In a fixed spatial plane, three geodesic rays separated by $120^\circ$ define a triangle. Comparing its semiperimeter with the sum of its radial lengths cancels the leading deformation of the diamond and recovers the sectional curvature of the plane. We characterize exactly which sets of five observer frames determine an arbitrary four-dimensional algebraic curvature tensor from these limits. In common inertial coordinates their velocities must affinely span three-space, with no three collinear. No four frames suffice, even if each measures every spatial plane. An explicit design uses twenty scalar limits in five frames. We also construct smooth cosmologies with identical optimal relay prices at prescribed times and opposite scalar curvature. The results address local curvature reconstruction under geometric assumptions. A matter coupling law is an additional physical input.
+\end{abstract}
+\section{What does a relay measure?}
+A signal leaves one event and must arrive at another by a deadline. At a chosen intermediate time a relay must lie in both the future of the first event and the past of the second. In flat spacetime the largest triangle that fits in this overlap measures the proper time between the tips, up to a fixed factor. What survives when the overlap itself responds to curvature?
+
+The choice of score comes from the shared-index wire lower bound of arithmetic tensor geometry (ATG) \cite{atg}. For a planar set of sites sharing an index with $d$ values, the geometric coefficient is half the hull perimeter times $\log_2 d$. Three sites sharing a bit give a semiperimeter. We retain that score and replace its sides by intrinsic distances in a specified spatial slice. This is a definition on a curved manifold. Extending the underlying arithmetic wire bound to that manifold would require another argument.
+
+The distinction between maximizing and retaining directions is central. A maximum gives a single number even if the geometry distinguishes many planes. We keep a plane label and measure the response as the length scale shrinks. Each response is one scalar limit. Our frame count refers to distinct timelike directions at a single event, regardless of how many scales are sampled to estimate each limit.
+
+\paragraph{Relation to earlier work.}
+Veronelli recovers scalar curvature from the local extent of small Riemannian balls \cite{veronelli}. Small causal diamonds provide other curvature observables \cite{gs,wang}. Szabados explicitly reconstructs four-dimensional curvature from twenty spacelike sections \cite[Appendix]{szabados}. Our question concerns the restriction that several planes must belong to the same observer's rest space. We give a lower bound under that restriction and an exact criterion for attaining it. Clock comparisons provide a distinct measurement model \cite{clock}.
+\newpage
+
+\section{The flat experiment}
+Use signature $(-,+,+,+)$ and $c=1$. Place the two events at $(0,0)$ and $(T,r e_1)$, with $0\le r<T$. At time $sT$, $0<s<1$, the relay region is
+\[
+ \D_s=\{X\in\R^3: |X|\le sT,\quad |X-r e_1|\le(1-s)T\}.
+\]
+Let $W_s$ denote the maximum semiperimeter of three points in $\D_s$. All three sites are simultaneous in the chosen frame. Each can relay a signal independently.
+
+\begin{center}
+\begin{tikzpicture}[scale=.87,>=Stealth,font=\small]
+\begin{scope}
+\clip (-2.88,-1.54) rectangle (2.88,1.58);
+\fill[teal!9] (-1.02,0) circle (1.7);
+\fill[ink!7] (1.02,0) circle (1.7);
+\begin{scope}\clip (-1.02,0) circle (1.7);\fill[teal!24](1.02,0) circle (1.7);\end{scope}
+\draw[teal] (-1.02,0) circle (1.7);
+\draw[ink] (1.02,0) circle (1.7);
+\draw[black!55,dashed] (-1.02,0)--(1.02,0);
+\draw[ink,thick] (-1.02,0)--(0,1.36) node[midway,left] {$5$};
+\draw[teal,very thick] (0,-1.36)--(0,1.36);
+\draw[ink](-.15,0)--(-.15,.15)--(0,.15);
+\node[right] at (0,.66) {$4$};
+\node[below] at (-.51,0) {$3$};
+\fill[ink](-1.02,0)circle(1.6pt) (1.02,0)circle(1.6pt);
+\node[left] at (-1.02,0) {$P$}; \node[right] at (1.02,0) {$Q$};
+\end{scope}
+\node at (0,-1.91) {Midpoint slice, side view};
+\begin{scope}[xshift=7.2cm]
+\fill[teal!9] (0,0) circle(1.36);
+\draw[teal] (0,0)circle(1.36);
+\foreach \a in {90,210,330}{\draw[ink,dashed] (0,0)--(\a:1.36);\fill[ink](\a:1.36)circle(1.6pt);}
+\draw[ink,thick](90:1.36)--(210:1.36)--(330:1.36)--cycle;
+\fill[ink](0,0) circle (1.4pt);
+\draw[rust,thick](90:.34)arc[start angle=90,end angle=210,radius=.34];
+\node[font=\scriptsize,anchor=west] at (.02,.45){$4$};
+\node at (0,-1.91) {Transverse plane};
+\end{scope}
+\end{tikzpicture}\par
+\begin{minipage}{.94\linewidth}\small
+\textbf{Figure 1.} For $T=10$ and $r=6$ the midpoint balls both have radius five. The circle on which they meet has radius four. The right panel shows the maximizing triangle in the perpendicular plane.
+\end{minipage}
+\end{center}
+
+\begin{prop}\label{flat}
+The maximum over all slices is $W_{1/2}=(3\sqrt3/4)\sqrt{T^2-r^2}$.
+\end{prop}
+\begin{proof}
+Weight the squared ball constraints by $1-s$ and $s$. Completing the square gives
+\[
+ |X-sr e_1|^2\le s(1-s)(T^2-r^2)\le (T^2-r^2)/4.
+\]
+For three points $p_i$ relative to any common center with $|p_i|\le R$, the sum of their squared pairwise distances is $3\sum_i|p_i|^2-|\sum_i p_i|^2\le9R^2$. Cauchy--Schwarz gives $4W^2\le27R^2$. At halfway an equilateral triangle on the common transverse circle attains both equalities.
+\end{proof}
+
+\paragraph{A second observation.}
+Write $B=r^2/T^2$ and $A=|1-2s|$. Completing the square about $kr e_1$ instead gives the enclosing radius squared
+\[
+ U(k)=(1-k)s^2T^2+k(1-s)^2T^2-k(1-k)r^2,\qquad 0\le k\le1 .
+\]
+By reflection take $s<1/2$. For $B\le A$, the transverse equator at $k=0$ fits both balls. Otherwise the common circle at $k=(B-A)/(2B)$ attains the bound. This is the two-ball enclosure of \cite[Algorithm 1]{bubeck}. Thus
+\begin{equation}\label{flatresponse}
+ \frac{W_s^2}{W_{1/2}^2}=f_A(B)=
+ \begin{cases}(1-A)^2/(1-B),& B\le A,\\ 1-A^2/B,&B>A.\end{cases}
+\end{equation}
+Two fixed times missing halfway both have a range of speeds with their rest readings. With halfway included, the infimum of the secant slopes of $f_A$ on $[0,1)$ is $\min\{(1-A)^2,A^2\}$, by differentiation on each branch. The inverse Lipschitz constant for squared speed is therefore smallest at $A=1/2$, where it equals four. In Figure~1 the quarter-to-midpoint squared ratio is $25/64$, giving $B=9/25$. Section~\ref{cosmo} tests this strategy in curved spacetime.
+\newpage
+\section{From a triangle to a sectional curvature}\label{triangle}
+Let $(M,g)$ be a smooth four-dimensional spacetime. Fix an event $o$ and a future unit timelike vector $u$. Work inside a sufficiently small convex normal neighborhood. Use the local spacelike hypersurface
+\[
+ \Sigma_u=\exp_o(u^\perp),\qquad
+ p_\pm=\exp_o(\pm\ell u),\qquad
+ D_\ell=J^+(p_-)\cap J^-(p_+).
+\]
+Here and below the exponential images and causal relations are local. In normal coordinates the hypersurface is $t=0$. Its second fundamental form at $o$ vanishes, so its sectional curvature at $o$ equals the spacetime sectional curvature on each of its tangent planes. The distances below are intrinsic geodesic distances in $\Sigma_u$, rather than arc lengths on a two-dimensional boundary.
+
+Take a two-plane $P\subset u^\perp$ and unit vectors $n_1,n_2,n_3\in P$ with pairwise inner products $-1/2$. Put $X_i=\exp_o(r_i n_i)$. One choice for $r_i$ is the largest radius along the ray in the local component of $D_\ell\cap\Sigma_u$. Only the estimate
+\begin{equation}\label{radii}
+ r_i=\ell+\order(\ell^3)
+\end{equation}
+is needed. Indeed, the squared intervals from the tips to a point of radius $r$ on the slice have leading terms $-\ell^2+r^2+\order((\ell+r)^4)$ by the normal-coordinate expansion \cite[Eq.~(36)]{wang}. Rescaling $r=\ell q$ gives a simple limiting root $q=1$ for each cone. Taking the smaller root gives \eqref{radii}. This avoids identifying the exact intersection of the two null boundaries with the central slice.
+
+Write $d_{ij}=d_{\Sigma_u}(X_i,X_j)$, $W_P=\frac12\sum_{i<j}d_{ij}$ and $S_P=\sum_i r_i$. Define
+\begin{equation}\label{probe}
+ \boxed{\displaystyle \K_\ell(P)=\frac{24}{\ell^2}
+     \left(1-\frac{2W_P}{\sqrt3\,S_P}\right).}
+\end{equation}
+The quotient compares a three-site score with three two-site distances. A common gain cancels. The scale $\ell$ must still be known to give curvature in absolute units.
+
+\begin{thm}[Directional limit]\label{local}
+For a fixed plane and the marked rays above, $\K_\ell(P)=K(P)+\order(\ell)$, where $K(P)$ is positive on a round sphere of positive curvature.
+\end{thm}
+\begin{proof}
+Use a covariant tensor convention with $K(P)=R(e_i,e_j,e_i,e_j)$ for an orthonormal spatial pair. The normal-coordinate distance expansion \cite[Lemma~9]{veronelli}, with slots in our convention, gives
+\[
+ d_{ij}^2=r_i^2+r_j^2+r_ir_j-\tfrac14 K(P)\,r_i^2r_j^2+\order(\ell^5).
+\]
+The coefficient is $\sin^2(120^\circ)/3=1/4$. Put $m_{ij}=(r_i+r_j)/2$. Then
+\[
+ \frac{d_{ij}^2}{3}=m_{ij}^2+\frac{(r_i-r_j)^2}{12}
+           -\frac{K(P)}{12}\ell^4+\order(\ell^5).
+\]
+The difference of the radii contributes only at order six. Factoring the difference of squares gives $d_{ij}/\sqrt3=m_{ij}-K(P)\ell^3/24+\order(\ell^4)$. Finally $\sum_{i<j}m_{ij}=S_P=3\ell+\order(\ell^3)$. Substitution proves the result.
+\end{proof}
+
+\newpage
+\section{What a single observer can see}
+Choose an orthonormal tetrad $(u,e_1,e_2,e_3)$. Write $P_{ij}=\operatorname{span}(e_i,e_j)$, $K_{ij}=K(P_{ij})$ and $E_i=R(u,e_i,u,e_i)$. Contraction with signature $(-,+,+,+)$ gives
+\[
+ \Ric(u,u)=\sum_i E_i,\qquad
+ \Scal=2\left(\sum_{i<j}K_{ij}-\sum_i E_i\right).
+\]
+Consequently the Einstein tensor $G=\Ric-\tfrac12\Scal\,g$ obeys the local measurement identity
+\begin{equation}\label{guu}
+ \boxed{\displaystyle G(u,u)=
+ \lim_{\ell\downarrow 0}\left[\K_\ell(P_{12})+\K_\ell(P_{23})+\K_\ell(P_{31})\right].}
+\end{equation}
+This is the Gauss contraction that also underlies small-ball area measurements \cite{jacobson}. Here the three directed deficits supply its sectional terms. If $G$ alone is wanted, ten suitable timelike directions suffice by polarization. To see this, evaluate $(1-|v|^2)G(u_v,u_v)$ with $u_v=(1,v)/\sqrt{1-|v|^2}$. It is a quadratic polynomial in $v$. Use $0$, the six velocities $\pm e_i/2$ and the three velocities $(e_i+e_j)/2$ for $i<j$. Opposite velocities give the linear and diagonal coefficients. The last three readings recover the cross terms.
+
+\paragraph{Why retain the planes?}
+In a Ricci-flat region $\sum K_{ij}=0$, yet its summands can be nonzero. For example $\Ric(e_1,e_1)=0$ gives $K_{12}+K_{31}=E_1$ and hence $K_{23}=-E_1$. A spatial trace discards a tidal signal. To recover unrestricted curvature we now use the full directional readings, and ask how many rest spaces suffice.
+
+\subsection{An obstruction for four rest spaces}
+Let $V=T_oM$. A frame defines a timelike covector $a$ up to nonzero scale and a rest space $\ker a$. The data consist of all sectional curvatures of planes contained in that space. For arbitrary independent $X,Y$ in a rest space,
+\[
+ K(X,Y)=\frac{R(X,Y,X,Y)}{g(X,X)g(Y,Y)-g(X,Y)^2}.
+\]
+We assume calibrated frames and the tangent metric. Thus each datum is linear in the algebraic curvature tensor, which has the pair symmetries and the first Bianchi identity.
+
+\begin{lem}\label{hidden}
+For any four rest spaces a nonzero algebraic curvature tensor gives zero on every measured plane.
+\end{lem}
+\begin{proof}
+Pad the list to four distinct rest spaces if necessary. Let $a,b,c,d$ be their defining covectors. Set $\alpha=a\wedge b$, $\beta=c\wedge d$ and $B=(\alpha\otimes\beta+\beta\otimes\alpha)/2$. Project off the alternating part by defining
+\[
+ R(X,Y,Z,W)=\tfrac13\{2B(X,Y,Z,W)-B(Y,Z,X,W)-B(Z,X,Y,W)\}.
+\]
+Expansion gives the pair symmetries and the cyclic identity. On a single plane we have $R(X,Y,X,Y)=\alpha(X,Y)\beta(X,Y)$, which vanishes in each of the four rest spaces. Both factors are nonzero polynomials in $(X,Y)$ and their product is nonzero. This proves the claim.
+\end{proof}
+
+\newpage
+\section{Exactly which five frames suffice?}
+A frame here means a rest space with a known identification in the common tangent space. Rotating the spatial axes of one observer does not produce a new rest space. The data for each rest space in the next theorem include all orientations.
+
+\begin{thm}[Five-frame criterion]\label{criterion}
+Let $a_1,\ldots,a_5$ be nonzero timelike covectors in a four-dimensional Lorentz vector space. Their spatial sectional readings determine an arbitrary algebraic curvature tensor if and only if
+\begin{enumerate}\setlength\itemsep{0pt}
+ \item the five covectors span $V^*$, and
+ \item every triple is linearly independent.
+\end{enumerate}
+Equivalently, write $a_i(t,x)=t-v_i\cdot x$ in one inertial frame. The five velocities must affinely span $\R^3$ and no three may be collinear.
+\end{thm}
+
+\begin{proof}
+\emph{Necessity.} If a triple is dependent, choose a two-dimensional covector subspace containing it and a second such subspace containing the other two covectors. Wedge a basis of each subspace and use the construction of Lemma~\ref{hidden}. Whenever a covector belongs to one subspace, its kernel annihilates the corresponding two-form on pairs. The resulting tensor is invisible.
+
+If the span has dimension at most three, there is a common line $L$ in all five kernels. Pass to $U=V/L$. Each kernel projects to a two-plane in $U$, hence to a line in $\Lambda^2U$. A symmetric bilinear form on the three-dimensional space $\Lambda^2U$ has six independent coefficients. Vanishing on each of the five lines imposes at most five linear conditions. A nonzero solution exists. Its alternating part vanishes because $\Lambda^4U^*=0$, so it already satisfies Bianchi. Pulling the tensor back to $V$ supplies a nonzero invisible tensor.
+
+\emph{Sufficiency.} Choose four independent covectors from the list as a dual basis. Suppose all the readings vanish. Every bivector in a three-space is simple. Polarization on each coordinate hyperplane therefore kills every component using at most three distinct indices. The only possible terms in the quadratic form on bivectors $p$ are
+\begin{equation}\label{complementary}
+ 2(Ap_{12}p_{34}+Bp_{13}p_{42}+Cp_{14}p_{23}),\qquad A+B+C=0,
+\end{equation}
+where the sum constraint is Bianchi. The indices $1,\ldots,4$ here refer to the chosen basis, which need not be orthogonal.
+
+Write the fifth covector as $(a,b,c,d)$ in that basis. At least three entries are nonzero by triple independence. Reorder so that $a,b,d\ne0$. In its kernel put $x=p_{12}$, $y=p_{13}$ and $z=p_{23}$. The coordinates $x,y,z$ are free, and contraction with the fifth covector gives
+\[
+ d p_{34}=ay+bz,\qquad d p_{42}=-ax+cz,\qquad d p_{14}=-bx-cy .
+\]
+Multiply \eqref{complementary} by $d/2$ and substitute. The polynomial
+\[
+ a(A-B)xy+b(A-C)xz+c(B-C)yz
+\]
+vanishes identically. Thus $A=B=C$ and Bianchi gives $A=B=C=0$. The kernel is trivial. Normalizing the time component of each covector to one yields the velocity formulation.
+\end{proof}
+
+\noindent Lemma~\ref{hidden} and Theorem~\ref{criterion} show that five is the minimum number of frames in this measurement model. The criterion is specific to sets of five.
+\newpage
+\section{A twenty-plane design with a rational inverse}\label{scheme}
+Choose the bivector order $(23,31,12,01,02,03)$ in an orthonormal laboratory frame. The covariant curvature bilinear form and the induced metric on bivectors have matrices
+\[
+ \mathcal R=\begin{pmatrix}S&H^\mathsf{T}\\ H&E\end{pmatrix},
+ \qquad \mathcal G=\operatorname{diag}(1,1,1,-1,-1,-1).
+\]
+$S$ and $E$ are symmetric $3\times3$ matrices. The first Bianchi identity is $\tr H=0$, leaving $6+6+8=20$ parameters. Thus any fixed design of scalar sectional readings needs at least twenty rows. This count concerns limiting scalars, not individual length measurements.
+
+Take a velocity $v=n/2$ and a nonzero Euclidean normal $b$ in laboratory space. Lift the plane $b^\perp$ into the observer's rest space by $x\mapsto(v\cdot x,x)$. If $x\times y=b$, twice the lifted bivector has coordinates $w=2b$, $a=b\times n$. Its sectional curvature is
+\begin{equation}\label{reading}
+ k(n,b)=\frac{w^\mathsf{T} S w+2a^\mathsf{T}H w+a^\mathsf{T} E a}
+ {|w|^2-|a|^2}.
+\end{equation}
+The denominator is positive since $|n|<2$. In applying Theorem~\ref{local}, construct the $120^\circ$ rays with the metric of the \emph{lifted} plane. Euclidean angles of the preimages need not agree with those angles.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cllrr@{}}
+\toprule
+Rows & $n=2v$ & Normals $b$ in order & Added & Rank\\
+\midrule
+1--6   & $0$         & $x,y,z,x+y,x+z,y+z$ & 6&6\\
+7--11  & $x$         & $y,z,x+y,x+z,y+z$   & 5&11\\
+12--15 & $y$         & $x,z,x+z,y+z$       & 4&15\\
+16--18 & $z$         & $x,y,x+y$           & 3&18\\
+19--20 & $x+y+z$     & $x,y$               & 2&20\\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{.94\linewidth}\small
+\textbf{Table 1.} A minimal design. Here $x,y,z$ denote unit coordinate vectors. Rank is cumulative. Each row number specifies one orientation and its scale limit.
+\end{minipage}
+\end{center}
+
+\begin{prop}\label{explicit}
+The readings of Table~1 determine $\mathcal R$. In the coordinates specified below the inverse has induced infinity norm $34$.
+\end{prop}
+\begin{proof}
+Order the symmetric blocks $S$ then $E$ by $(11,22,33,12,13,23)$ and append $H$ in row-major order omitting $H_{33}=-H_{11}-H_{22}$. Substitution into \eqref{reading} gives a rational matrix $M$. Direct elimination gives
+\[
+ \det M=\frac{16384}{2250423},\quad
+ \|M^{-1}\|_\infty=\max_i\sum_j |(M^{-1})_{ij}|=34 .
+\]
+For example, $S_{12}=k_4-(k_1+k_2)/2$ and $E_{13}=-2k_2+3(k_7+k_{17})/2-k_{20}$. The full inverse and an exact elimination procedure are supplied with the paper. Each inverse row composed with the displayed readings reduces to its coordinate by polynomial arithmetic.
+\end{proof}
+
+If each limiting scalar has absolute error at most $\eps$, each of the twenty coordinates has error at most $34\eps$ for exact frame calibration. This is a statement about this design and choice of coordinates. It does not bound angular misalignment.
+\newpage
+
+\section{What fixed-time samples can miss}\label{cosmo}
+Consider a spatially flat Friedmann--Lema\^{i}tre--Robertson--Walker (FLRW) metric
+\[
+ \dd s^2=a(\eta)^2(-\dd\eta^2+\dd\mathbf x^2),\qquad \dd t=a(\eta)\,\dd\eta .
+\]
+Take comoving tips at the spatial origin and conformal times $-1,1$. We use the homogeneous cosmic slices in this section. They generally have nonzero extrinsic curvature and differ from the geodesic slices of Section~\ref{triangle}. The comoving radius of the diamond is $1-|\eta|$ \cite[Eq.~(3.9)]{bousso}. Its spatial sections are Euclidean balls with physical radius $a(\eta)(1-|\eta|)$. Consequently the normalized maximum price is
+\begin{equation}\label{cosmoread}
+ Y(t)=\frac{2W(t)}{3\sqrt3}=a(\eta)(1-|\eta|).
+\end{equation}
+
+\begin{prop}\label{opposite}
+Two smooth positive scale factors can give the same proper duration, the same unique peak and the same quarter, midpoint and three-quarter readings while their scalar curvatures at the midpoint have opposite signs.
+\end{prop}
+\begin{proof}
+For $\sigma=\pm1$, set
+\[
+ F(\eta)=\eta^3(4\eta^2-1)^2(\eta^2-1),\qquad
+ t_\sigma(\eta)=\eta+\frac{\sigma F(\eta)}{3000},\qquad
+ a_\sigma(\eta)=1+\frac{\sigma F'(\eta)}{3000}.
+\]
+On $[-1,1]$, $|F'|\le360\eta^2$ by expansion. Hence $a_\sigma\ge22/25$ and $t_\sigma$ increases strictly. The clocks agree at $\eta=-1,-1/2,0,1/2,1$. The derivative $F'$ also vanishes at the three interior marks, giving readings $1/2,1,1/2$. For $\eta\ne0$,
+\[
+ Y\le(1+3|\eta|/25)(1-|\eta|)<1 .
+\]
+The scalar curvature in conformal time is $6a''/a^3$. Since $F'''(0)=-6$, we obtain $\Scal_\sigma(0)=-3\sigma/250$ in these units.
+\end{proof}
+
+\paragraph{Any finite schedule.}
+For a finite set $S$ of interior sample times on the flat history, replace $F$ by
+\[
+ \eta^3(\eta^2-1)\prod_{s\in S\setminus\{0\}}(\eta-s)^2
+\]
+and $1/3000$ by a sufficiently small positive $\eps$. Both $F$ and $F'$ vanish at the sample marks. The third derivative at zero is $-6\prod_{s\ne0}s^2\ne0$. Since $F'=\order(\eta^2)$, the peak stays unique for small $\eps$. The same argument applies to a deterministic procedure that stops after finitely many exact queries on the flat history. Use its actual query times as $S$. Identical answers force the same next query at each step.
+
+\paragraph{Strict expansion.}
+One can also preserve samples in two expanding models. Start with $a_0=1+b\eta$, $0<b<1/2$, and $t_0=\eta+b\eta^2/2$. Use the preimages under $t_0$ of the requested proper times as the factors in $F$. Perturb $t_0$ by $\pm\eps F$. Small $\eps$ keeps $a_\pm>0$ and $a_\pm'>0$, while $a_0''=0$ gives opposite scalar curvatures at the conformal switch $\eta=0$. The switch need not be the proper-time midpoint.
+
+\newpage
+
+\section{What additional records determine}
+\subsection{One-sided measurements in a homogeneous universe}
+The two null boundaries in \eqref{cosmoread} exchange roles at $\eta=0$. Allow an unknown constant gain $k>0$ and set $Y=k a(\eta)(1-|\eta|)$. Let $H=\dot a/a$ and $A=\ddot a/a$, where dots use cosmic proper time. On the incoming and outgoing branches, differentiation gives
+\[
+ \dot Y=HY\pm k,\qquad \ddot Y=AY\pm Hk .
+\]
+At the switch let $Y_0=Y(t(0))$. One-sided derivatives determine
+\begin{equation}\label{switch}
+ H=\frac{\dot Y_-+\dot Y_+}{2Y_0},\qquad
+ A=\frac{\ddot Y_-+\ddot Y_+}{2Y_0},\qquad
+ k=\frac{\dot Y_--\dot Y_+}{2}.
+\end{equation}
+In this model $\Scal=6(A+H^2)$, $G_{\hat 0\hat 0}=3H^2$ and $G_{\hat i\hat i}=-(2A+H^2)$ in an orthonormal comoving frame. The derivative information distinguishes the two examples even though the specified finite readings agree. Recovering derivatives presupposes a physical time parameter. An unknown time-dependent gain would also enter these equations.
+
+\subsection{Where the field equation enters}
+Equation~\eqref{guu} supplies a geometric response to compare with an independently measured energy density. The distinction can be seen in a plane-wave family. In null coordinates take
+\[
+ g=-2\,\dd u\,\dd v+\dd x^2+\dd y^2
+       -\frac{\lambda}{2}J(u)(x^2+y^2)\,\dd u^2,\qquad
+ T=J(u)\,\dd u\otimes\dd u .
+\]
+The covector $\dd u$ is parallel, and its metric dual annihilates $J$. Thus $\nabla^aT_{ab}=0$ for every $\lambda$. Writing the coefficient of $\dd u^2$ as $h$, one obtains $R_{uiuj}=-\partial_i\partial_j h/2$ for transverse indices, so $\Ric_{uu}=\lambda J$, $\Scal=0$ and $G=\lambda T$. Every member has the same prescribed conserved source. A directional measurement with $T(U,U)\ne0$ can estimate $\lambda$. Conservation alone leaves it arbitrary.
+
+For comparison, in the small-ball entanglement equilibrium argument \cite{jacobson}, let $\eta_A$ be an assumed universal entropy density per area. At first order about a maximally symmetric reference, the fixed-volume area response and the conformal matter first law give, in the appropriate regime,
+\[
+ \delta A|_V=-C_\ell(G+\Lambda g)(U,U),\quad
+ \delta S_{\rm m}=\frac{2\pi}{\hbar}C_\ell\,\delta\langle T(U,U)\rangle,\quad
+ C_\ell=\frac{4\pi\ell^4}{15}.
+\]
+If $\eta_A\delta A|_V+\delta S_{\rm m}=0$ holds to this order in every timelike direction for a common state, polarization gives
+\[
+ G+\Lambda g=\frac{2\pi}{\hbar\eta_A}\,\delta\langle T\rangle .
+\]
+The triangle protocol estimates the curvature on the left independently of that balance assumption. Neither universal stationarity nor the normalization of the matter response follows from the price functional.
+\newpage
+\section{Checks and limitations}\label{checks}
+\subsection{Exact geometries}
+In a spatial space form of curvature $+1$ or $-1$, write $s(r)=\sin r$ or $\sinh r$ respectively, and $R=s(r)$ for the areal radius. For an equilateral triple at radial distance $r$, the constant-curvature cosine law yields
+\[
+ s(d/2)=\tfrac{\sqrt3}{2}R,\qquad
+ \K_\ell=\frac{24}{\ell^2}\left(1-
+ \frac{2s^{-1}(\sqrt3 R/2)}{\sqrt3\,s^{-1}(R)}\right).
+\]
+In an ultrastatic product, $r=\ell$. For unit de Sitter or anti-de Sitter spacetime use the static patch about its central geodesic. The radial metric is $-f(R)\dd t^2+\dd R^2/f(R)$ with $f(R)=1-R^2$ or $1+R^2$. Integrating $\dd R/f(R)$ from the center to the waist gives $\ell$. This yields the last two rows of Table~2. Only the small-radius branch is used.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Spacetime & $R$ & $\ell=0.1$ & $0.05$ & $0.025$ & Limit\\
+\midrule
+Ultrastatic spherical & $\sin\ell$ & $1.002882$&$1.000719$&$1.000180$&$1$\\
+Ultrastatic hyperbolic & $\sinh\ell$ & $-0.997132$&$-0.999282$&$-0.999820$&$-1$\\
+de Sitter & $\tanh\ell$ & $0.999541$&$0.999885$&$0.999971$&$1$\\
+Anti-de Sitter & $\tan\ell$ & $-1.000457$&$-1.000115$&$-1.000029$&$-1$\\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{minipage}{.94\linewidth}\small
+\textbf{Table 2.} Values of \eqref{probe} from exact side lengths evaluated in floating point. The error falls by a factor close to four per halving in these symmetric examples. Theorem~\ref{local} only requires first-order convergence in general.
+\end{minipage}
+\end{center}
+
+\subsection{Independent checks of the reconstruction}
+An exact rational calculation constructs $M$ from \eqref{reading} and inverts it by elimination. A second calculation lifts a pair of spanning vectors and contracts the four-index tensor directly. Over each of the twenty coordinate basis tensors, the inverse reconstructed the input and predicted all 196 unused probe values, giving 3,920 exact comparisons. The test family uses $n\in\{-1,0,1\}^3$ and the six normals in the first row of Table~1 augmented by $(1,-2,3)$ and $(3,2,1)$, with the twenty fitted probes removed.
+
+For Proposition~\ref{opposite}, rational interpolation at $\eta=0,\pm h,\pm2h$ uses the actual proper-time coordinates on each side. At $h=10^{-4}$ the two estimates of scalar curvature from \eqref{switch} are approximately $-0.01199759$ and $+0.01199759$, against exact values $\mp0.012$. These are synthetic consistency tests.
+
+\paragraph{Resolution.}
+If the absolute error in the dimensionless ratio in \eqref{probe} is bounded by $\delta$, the resulting error in a section is bounded by $24\delta/\ell^2$ before truncation. For a uniform geometric remainder $C\ell$ over the design, the component error is bounded by $34(C\ell+24\delta/\ell^2)$. Smaller diamonds alone cannot suppress fixed measurement noise. The model also assumes calibrated angles, a shared tangent metric and a method of measuring intrinsic spatial distances.
+\newpage
+
+\section{Discussion and verification scope}
+In the flat calculation we maximize over all placements and keep only the price. In a curved neighborhood we retain the orientation of each plane. Dividing by the sum of the radial lengths cancels the leading change in the size of the allowed region while preserving the curvature signal.
+
+The five-frame bound applies to the leading normalized spatial sectional readings. Raw null travel times, independent tidal accelerations or additional terms in the small-scale expansion could carry other tensor components. The lower bound does not apply to instruments that also observe these data. In particular, twenty limiting scalars should not be counted as twenty individual detections.
+
+A direct test of the dynamical hypothesis would calibrate the frames independently, measure the stress response separately and reserve additional frames for prediction. The comparison should be repeated with a second matter system. This would test whether one coupling accounts for both experiments within the resolution bound. Establishing why such a coupling would be universal remains open.
+
+\paragraph{Proof artifacts.}
+The accompanying Lean~4.34.1 project has 26 audited declarations. It verifies the passage from normalized chord asymptotics to the triangle limit, the Einstein contraction, the four-frame invisible tensor, the final polynomial step of the five-frame criterion and the twenty-row inverse. It also checks the explicit FLRW polynomials, their sample values, the strict peak and the switch identities under the stated propagation laws. The geometric expansions, the full basis and quotient arguments, and the general finite-schedule construction are mathematical arguments in this paper. The determinant and numerical checks use separate Python code. The original flat model has its own proof project.
+
+\smallskip
+\noindent\textbf{Source and reproduction.}\enspace
+\href{https://github.com/amazedsaint/atg-special-relativity/tree/main/paper}{\texttt{amazedsaint/atg-special-relativity/paper} on GitHub}.
+
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{atg} OpenAI. \emph{Arithmetic tensor geometry}. 11 December 2026 edition.
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Manuscript and source}.
+\bibitem{veronelli} G. Veronelli. Scalar curvature via local extent (2017). \href{https://arxiv.org/abs/1710.07178}{arXiv:1710.07178}.
+\bibitem{gs} G. W. Gibbons and S. N. Solodukhin. The geometry of small causal diamonds. \emph{Phys. Lett. B} \textbf{649}, 317--324 (2007). \href{https://arxiv.org/abs/hep-th/0703098}{arXiv:hep-th/0703098}.
+\bibitem{wang} J. Wang. Geometry of small causal diamonds. \emph{Phys. Rev. D} \textbf{100}, 064020 (2019). \href{https://arxiv.org/abs/1904.01034}{arXiv:1904.01034}.
+\bibitem{szabados} L. B. Szabados. Curved spacetimes from quantum mechanics (2025).
+\href{https://arxiv.org/abs/2502.07668}{arXiv:2502.07668}.
+\bibitem{clock} D. Puetzfeld, Y. N. Obukhov and C. L\"ammerzahl. Gravitational clock compass in general relativity. \emph{Phys. Rev. D} \textbf{98}, 024032 (2018). \href{https://arxiv.org/abs/1805.10673}{arXiv:1805.10673}.
+\bibitem{bubeck} S. Bubeck, Y. T. Lee and M. Singh. A geometric alternative to Nesterov's accelerated gradient descent (2015). \href{https://arxiv.org/abs/1506.08187}{arXiv:1506.08187}.
+\bibitem{jacobson} T. Jacobson. Entanglement equilibrium and the Einstein equation. \emph{Phys. Rev. Lett.} \textbf{116}, 201101 (2016). \href{https://arxiv.org/abs/1505.04753}{arXiv:1505.04753}.
+\bibitem{bousso} R. Bousso, R. Harnik, G. D. Kribs and G. Perez. Predicting the cosmological constant from the causal entropic principle. \emph{Phys. Rev. D} \textbf{76}, 043513 (2007).
+\href{https://arxiv.org/abs/hep-th/0702115}{arXiv:hep-th/0702115}.
+\end{thebibliography}
+\endgroup
+\end{document}

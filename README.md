@@ -1,5 +1,7 @@
 # Derivation
 
+**Preprint** · [Recovering spacetime curvature from relay triangles in five observer frames](paper/relay-curvature.pdf) · [Source and verification](paper/)
+
 As Bob passes Alice, she sends a message to a relay. The relay has to deliver it to Bob ten seconds later. In Alice’s frame, Bob travels at a constant speed and covers six light-seconds in that time.
 
 Where can the relay be five seconds after they meet?

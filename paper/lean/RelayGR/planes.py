@@ -1,0 +1,202 @@
+"""Sectional measurements in 4D, signature (-+++). Standard library only.
+
+An observer of 3-velocity v=n/2 has spatial hyperplane t = v·x.
+Choose vectors x,y with Euclidean x cross y = b. Lift them to that
+hyperplane. Twice their bivector has temporal part a=b cross n and
+spatial part w=2b, in orders (01,02,03) and (23,31,12). Coordinates
+are in the original frame. The unit probe reads
+
+ K = (w' S w + a' E a + 2 a' H w)/(w'w - a'a).
+
+S and E are symmetric. H has trace zero by the first Bianchi identity
+R0123 + R0231 + R0312 = 0. We use R(X,Y,X,Y) positive for spherical
+spatial sections. No metric signs are folded into the covariant blocks.
+The normal b describes the plane before lifting. It need not be the
+orthonormal-frame normal after boosting.
+
+Run with --write-lean to recreate Planes.lean next to this script.
+"""
+from fractions import Fraction as F
+from itertools import combinations, product
+from pathlib import Path
+import argparse
+
+AXES = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+FRAMES = ((0, 0, 0), *AXES, (1, 1, 1))
+NORMALS = AXES + tuple(tuple(x+y for x, y in zip(a, b))
+                       for a, b in combinations(AXES, 2))
+PAIRS = ((0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2))
+MIXED = tuple(ij for ij in product(range(3), repeat=2) if ij != (2, 2))
+LABELS = tuple(f"{key}{i+1}{j+1}"
+               for key, ijs in (("s", PAIRS), ("e", PAIRS), ("h", MIXED))
+               for i, j in ijs)
+
+
+def dot(a, b):
+    return sum(x*y for x, y in zip(a, b))
+
+
+def cross(a, b):
+    return tuple(a[i-2]*b[i-1] - a[i-1]*b[i-2] for i in range(3))
+
+
+def coeffs(n, b):
+    assert dot(n, n) < 4 and dot(b, b) > 0
+    a = cross(b, n)
+    w = tuple(2*i for i in b)
+    d = dot(w, w) - dot(a, a)
+    assert d > 0 and dot(a, w) == 0
+    diagonal = tuple(v[i]*v[j]*(1 if i == j else 2)
+                     for v in (w, a) for i, j in PAIRS)
+    off = tuple(2*(a[i]*w[j] - (a[2]*w[2] if i == j else 0))
+                for i, j in MIXED)
+    return diagonal + off, d
+
+
+def row(n, b):
+    u, d = coeffs(n, b)
+    return tuple(F(t, d) for t in u)
+
+
+def select():
+    basis, probes = {}, []
+    ranks = []
+    for n in FRAMES:
+        for b in NORMALS:
+            r = row(n, b)
+            for j, u in basis.items():
+                if r[j]:
+                    r = tuple(x-r[j]*y for x, y in zip(r, u))
+            if any(r):
+                i = next(i for i, x in enumerate(r) if x)
+                basis[i] = tuple(x/r[i] for x in r)
+                probes.append((n, b))
+        ranks.append(len(probes))
+    assert ranks == [6, 11, 15, 18, 20]
+    return probes, ranks
+
+
+def inverse(rows):
+    n = len(rows)
+    m = [list(r) + [F(i == j) for j in range(n)] for i, r in enumerate(rows)]
+    det = F(1)
+    for i in range(n):
+        j = next(j for j in range(i, n) if m[j][i])
+        if i != j:
+            m[i], m[j] = m[j], m[i]
+            det = -det
+        p = m[i][i]
+        det *= p
+        m[i] = [v/p for v in m[i]]
+        for j in range(n):
+            if j != i and m[j][i]:
+                m[j] = [x-m[j][i]*y for x, y in zip(m[j], m[i])]
+    return [r[n:] for r in m], det
+
+
+def reference_reading(n, b, tensor):
+    # Independent lifting from two Euclidean vectors, then contract all
+    # 4^4 tensor entries using pair antisymmetry and pair interchange.
+    x = next(cross(b, e) for e in AXES if any(cross(b, e)))
+    y = cross(b, x)
+    X, Y = (dot(n, x), *(2*t for t in x)), (dot(n, y), *(2*t for t in y))
+    def metric(u, v):
+        return dot(u, v) - 2*u[0]*v[0]
+    den = metric(X, X)*metric(Y, Y) - metric(X, Y)**2
+    assert den > 0
+    num = sum(R*X[i]*Y[j]*X[k]*Y[l] for (i, j, k, l), R in tensor.items())
+    return F(num, den)
+
+
+def expand(c):
+    order = ((2, 3), (3, 1), (1, 2), (0, 1), (0, 2), (0, 3))
+    blocks = [[0]*6 for _ in range(6)]
+    for off in (0, 3):
+        for (i, j), t in zip(PAIRS, c[2*off:2*off+6]):
+            blocks[i+off][j+off] = blocks[j+off][i+off] = t
+    for (i, j), t in zip(MIXED, c[12:]):
+        blocks[i+3][j] = blocks[j][i+3] = t
+    blocks[5][2] = blocks[2][5] = -blocks[3][0]-blocks[4][1]
+    R = {}
+    for p, (i, j) in enumerate(order):
+        for q, (k, l) in enumerate(order):
+            t = blocks[p][q]
+            R[i,j,k,l] = R[j,i,l,k] = t
+            R[j,i,k,l] = R[i,j,l,k] = -t
+    assert all(R.get((i,j,k,l), 0)+R.get((i,k,l,j), 0)+R.get((i,l,j,k), 0)==0
+               for i,j,k,l in product(range(4), repeat=4))
+    return R
+
+
+def expr(coefs, names):
+    s = ""
+    for v, name in zip(coefs, names):
+        if not v:
+            continue
+        s += (" - " if s else "-") if v < 0 else (" + " if s else "")
+        x = abs(v)
+        s += name if x == 1 else f"({x})*{name}" if x.denominator != 1 else f"{x}*{name}"
+    return s or "0"
+
+
+def lean(probes, inv):
+    lines = [
+        "import Mathlib.Basic.Real.Basic", "import Mathlib.Tactic.Ring", "",
+        "/-!", "Generated by planes.py. Covariant curvature in the bivector basis",
+        "(23,31,12,01,02,03) with blocks S,H-transpose above H,E.",
+        "The first Bianchi identity sets h33 = -h11-h22.",
+        "n is twice the observer velocity. Before lifting t = n·x/2, the",
+        "Euclidean plane has normal b. Its doubled bivector is (2b,b×n).",
+        "The denominator in each reading is its positive squared area.",
+        "This checks the inverse of the displayed measurement equations.",
+        "-/", "namespace ATGGR.Planes", "",
+        "set_option maxHeartbeats 5000000 in", "theorem reconstruct",
+        "    ("+" ".join(LABELS)+" : ℝ) :"]
+    keys = []
+    for i, (n, b) in enumerate(probes, 1):
+        a, d = coeffs(n, b)
+        key = f"k{i:02}"
+        keys.append(key)
+        lines.extend([f"    -- n = {n}, b = {b}",
+                      f"    let {key} := ({expr(a, LABELS)}) / {d}"])
+    for i, (r, name) in enumerate(zip(inv, LABELS)):
+        lines.append(f"    {expr(r, keys)} = {name}" +
+                     (" ∧" if i != 19 else " := by"))
+    lines.extend(["  dsimp only", "  refine ⟨"+", ".join(["?_"]*20)+"⟩ <;> ring",
+                  "", "end ATGGR.Planes", ""])
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write-lean", action="store_true")
+    args = parser.parse_args()
+    probes, ranks = select()
+    m = [row(*p) for p in probes]
+    inv, det = inverse(m)
+    assert all(dot(a, b) == (i == j) for i, a in enumerate(inv)
+               for j, b in enumerate(zip(*m)))
+    test = [(v,b) for v in product((-1,0,1),repeat=3)
+            for b in (*NORMALS, (1,-2,3), (3,2,1)) if (v,b) not in probes]
+    assert len(test) == 196
+    for i in range(20):
+        c = [int(j == i) for j in range(20)]
+        tensor = expand(c)
+        obs = [reference_reading(*p,tensor) for p in probes]
+        recovered = [dot(r, obs) for r in inv]
+        assert recovered == c
+        for p in test:
+            assert dot(row(*p), recovered) == reference_reading(*p,tensor)
+    print("Cumulative exact ranks:", ranks)
+    print("Determinant of normalized 20 x 20 system:", det)
+    assert det == F(16384,2250423)
+    max_norm = max(sum(map(abs,r)) for r in inv)
+    assert max_norm == 34
+    print("Inverse infinity norm:", max_norm)
+    print("20 basis tensors reconstructed. 196 held-out probes each, 3920 exact matches.")
+    if args.write_lean:
+        Path(__file__).with_name("Planes.lean").write_text(lean(probes,inv))
+
+
+if __name__ == "__main__":
+    main()

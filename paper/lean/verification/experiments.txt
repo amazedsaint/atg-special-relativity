@@ -1,0 +1,16 @@
+Geometry                 ell=0.100    ell=0.050    ell=0.025    limit
+Ultrastatic spherical     1.00288216   1.00071920   1.00017972      1
+Ultrastatic hyperbolic   -0.99713214  -0.99928170  -0.99982034     -1
+de Sitter                 0.99954076   0.99988536   0.99997135      1
+anti-de Sitter           -1.00045743  -1.00011453  -1.00002864     -1
+s    step in eta       H estimate       scalar estimate   scalar at 0
+ 1        1/100     0.0000000000      -0.011636370054       -3/250
+ 1       1/1000     0.0000000000      -0.011974742237       -3/250
+ 1      1/10000     0.0000000000      -0.011997587403       -3/250
+-1        1/100     0.0000000000       0.011636359184        3/250
+-1       1/1000     0.0000000000       0.011974742125        3/250
+-1      1/10000     0.0000000000       0.011997587402        3/250
+Cumulative exact ranks: [6, 11, 15, 18, 20]
+Determinant of normalized 20 x 20 system: 16384/2250423
+Inverse infinity norm: 34
+20 basis tensors reconstructed. 196 held-out probes each, 3920 exact matches.
